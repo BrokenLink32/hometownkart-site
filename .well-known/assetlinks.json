@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hometownkart.bulli",
+      "sha256_cert_fingerprints": [
+        "35:29:D2:8C:C4:D5:C8:49:B0:DC:2D:2B:81:1A:70:94:79:08:E6:C9:E8:3D:F9:A9:EC:63:EF:F0:A2:9F:28:39",
+        "A8:90:98:7C:FE:86:E3:42:2A:52:4C:DE:03:15:FE:76:62:8A:0E:18:C1:CA:67:33:30:BA:57:CD:6B:ED:AD:8E"
+      ]
+    }
+  }
+]

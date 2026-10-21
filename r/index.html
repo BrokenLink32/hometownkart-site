@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to race · Hometown Kart</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A friend wants you in their race in Hometown Kart: kart racing on the real streets of Bulli, NSW.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hometown Kart">
+<meta property="og:title" content="You're invited to race in Hometown Kart">
+<meta property="og:description" content="Tap to join the race: kart racing on the real streets of Bulli.">
+<meta property="og:image" content="https://hometownkart.bitscience.ai/assets/hero.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/link.css">
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/assets/icon-512.png" alt="">
+    <h1>You're invited to race</h1>
+    <p id="lede">A friend wants you in their race in <b>Hometown Kart</b>.</p>
+    <div id="ok">
+      <div class="code"><span>Race code</span><b id="code">------</b></div>
+      <a class="btn primary" id="open" href="#">Open Hometown Kart</a>
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli">Get it on Google Play</a>
+      <p class="small">Once Hometown Kart is installed, the game takes you straight to this race.</p>
+      <p class="small">On a PC or an Xbox: open Hometown Kart, choose <b>Race with friends</b>, then <b>Join with a code</b> and type <b id="code2">the code</b>.</p>
+    </div>
+    <p id="bad" class="small" hidden>This invite link looks broken. Ask your friend to send it again, or type their race code in the game: <b>Race with friends</b>, then <b>Join with a code</b>.</p>
+  </main>
+  <footer>
+    <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
+    <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
+  </footer>
+<script>
+  // /r/?c=CODE[&i=INVITE][&s=channel]: the game opens this link itself when it's installed (Android App Links); this page
+  // is for everyone else: open the game by its own link, or install it with the code in the install referrer
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var code = (q.get("c") || "").toUpperCase().replace(/0/g, "O").replace(/1/g, "I");
+    var inv = q.get("i") || "";
+    if (!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/.test(code)) {
+      document.getElementById("ok").hidden = true;
+      document.getElementById("bad").hidden = false;
+      return;
+    }
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(inv)) inv = "";
+    document.getElementById("code").textContent = code;
+    document.getElementById("code2").textContent = code;
+    document.getElementById("open").href = "hometownkart://r/" + code + (inv ? "?i=" + encodeURIComponent(inv) : "");
+    document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli&referrer=" +
+      encodeURIComponent("r=" + code + "&utm_source=invite&utm_medium=" + (q.get("s") || "link").replace(/[^a-z]/g, ""));
+  })();
+</script>
+</body>
+</html>

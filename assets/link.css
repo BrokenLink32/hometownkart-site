@@ -1,0 +1,42 @@
+/* The link pages (/r/ race invites, /f/ friend links, /friends/, /t/, /reset/): one card on the game's navy */
+:root {
+  --navy: #121f3d; --navy-2: #1a2b52; --sun: #ffcc2e; --coral: #ff6b54; --sea: #33c7db; --cream: #fffcf5;
+  --display: "Arial Rounded MT Bold", "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding: 28px 16px; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--cream);
+  font: 17px/1.5 var(--body); text-align: center;
+}
+a { color: var(--sun); }
+.card { width: 100%; max-width: 440px; background: rgba(255, 252, 245, .06); border: 1px solid rgba(255, 252, 245, .12);
+        border-radius: 22px; padding: 28px 22px 24px; }
+.icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+h1 { font: 30px/1.15 var(--display); margin: 0 0 8px; }
+p { margin: 0 0 14px; color: #d9e2f5; }
+.small { font-size: 15px; color: #aab8d6; }
+.code { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px 0 18px; }
+.code span { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #aab8d6; }
+.code b { font: 38px/1.1 var(--display); letter-spacing: .14em; color: var(--sun); }
+.btn { display: block; width: 100%; padding: 15px 18px; margin: 0 0 12px; border-radius: 14px; font: 18px/1 var(--display);
+       text-decoration: none; color: var(--cream); border: 2px solid rgba(255, 252, 245, .35); }
+.btn:hover { border-color: var(--sun); color: var(--sun); }
+.btn.primary { background: var(--sun); color: var(--navy); border-color: var(--sun); box-shadow: 0 4px 0 #c99a12; }
+.btn.primary:hover { color: var(--navy); filter: brightness(1.05); }
+form { text-align: left; }
+label { display: block; font-size: 14px; color: #c4d0ea; margin: 0 0 6px; }
+input[type=password] { width: 100%; padding: 13px 14px; margin: 0 0 14px; border-radius: 12px; border: 2px solid rgba(255, 252, 245, .25);
+                       background: rgba(0, 0, 0, .25); color: var(--cream); font: 17px var(--body); }
+input[type=password]:focus { outline: none; border-color: var(--sun); }
+button.btn { cursor: pointer; font-family: var(--display); }
+.msg { min-height: 1.5em; font-size: 15px; }
+.msg.err { color: #ff9a8a; }
+.msg.ok { color: #7cff8a; }
+footer { max-width: 440px; font-size: 14px; color: #aab8d6; }
+footer p { margin: 0 0 6px; color: #aab8d6; }
+footer a { color: #c4d0ea; text-decoration: none; }
+footer a:hover { color: var(--sun); }
+.safety { color: #d9e2f5; }

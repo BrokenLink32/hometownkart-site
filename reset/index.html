@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a new password · Hometown Kart</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/link.css">
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/assets/icon-512.png" alt="">
+    <h1>New password</h1>
+    <div id="form-wrap" hidden>
+      <p>Choose a new password for your <b>Hometown Kart</b> account.</p>
+      <form id="form" autocomplete="on">
+        <input type="email" name="email" autocomplete="username" hidden>
+        <label for="p1">New password (at least 6 characters)</label>
+        <input type="password" id="p1" autocomplete="new-password" minlength="6" required>
+        <label for="p2">The same again</label>
+        <input type="password" id="p2" autocomplete="new-password" minlength="6" required>
+        <button class="btn primary" type="submit" id="save">Save my new password</button>
+      </form>
+    </div>
+    <p id="msg" class="msg"></p>
+    <p id="after" class="small" hidden>Now sign in in the game with your email and the new password: <b>Settings</b>, <b>Account</b>, then <b>Email &amp; password</b>.</p>
+  </main>
+  <footer>
+    <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
+    <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
+  </footer>
+<script>
+  // Forgot password, from the game: Supabase's email link signs the player in for this one change and comes here with
+  // #access_token=...&type=recovery (or #error=... when the link is old or used). The new password goes straight to
+  // Supabase (PUT /auth/v1/user); the token never leaves this page and is cleared from the address bar.
+  (function () {
+    var SUPABASE_URL = "https://cmfkkmttlvffojivrmvu.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_v9OSgrPbJY5LQvEBZ3XP5Q_Z68ivaFa";            // the publishable key: public, as in the game
+    var h = new URLSearchParams(location.hash.replace(/^#/, ""));
+    var token = h.get("access_token"), type = h.get("type");
+    var msg = document.getElementById("msg");
+    function say(text, cls) { msg.textContent = text; msg.className = "msg " + (cls || ""); }
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    if (h.get("error") || h.get("error_description")) {
+      say(h.get("error_code") === "otp_expired"
+        ? "This link has expired or was already used. In the game, choose Forgot password again for a new one."
+        : "This link didn't work (" + (h.get("error_description") || h.get("error")) + "). In the game, choose Forgot password again.", "err");
+      return;
+    }
+    if (!token || type !== "recovery") {
+      say("Open this page from the link in your password email. In the game: Settings, Account, Email & password, then Forgot password.");
+      return;
+    }
+    document.getElementById("form-wrap").hidden = false;
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var p1 = document.getElementById("p1").value, p2 = document.getElementById("p2").value;
+      if (p1.length < 6) { say("Use at least 6 characters.", "err"); return; }
+      if (p1 !== p2) { say("The two passwords are different. Type them again.", "err"); return; }
+      var btn = document.getElementById("save");
+      btn.disabled = true; say("Saving...");
+      fetch(SUPABASE_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ password: p1 })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        if (res.ok) {
+          token = null;
+          document.getElementById("form-wrap").hidden = true;
+          document.getElementById("after").hidden = false;
+          say("Saved. Your new password works now.", "ok");
+        } else {
+          btn.disabled = false;
+          var why = res.body.msg || res.body.message || res.body.error_description || "";
+          say(/same/i.test(why) ? "That's your old password: choose a different one."
+            : /weak|short|characters/i.test(why) ? "That password is too easy to guess. Try a longer one."
+            : /expired|invalid|jwt/i.test(why) ? "This link has expired. In the game, choose Forgot password again."
+            : "Couldn't save it" + (why ? " (" + why + ")" : "") + ". Try again.", "err");
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        say("Couldn't reach the server. Check your connection and try again.", "err");
+      });
+    });
+  })();
+</script>
+</body>
+</html>

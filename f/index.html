@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be friends in Hometown Kart</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A friend wants to race you in Hometown Kart: kart racing on the real streets of Bulli, NSW.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hometown Kart">
+<meta property="og:title" content="Let's race in Hometown Kart">
+<meta property="og:description" content="Tap to be friends in the game, then race me round the real streets of Bulli.">
+<meta property="og:image" content="https://hometownkart.bitscience.ai/assets/hero.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/link.css">
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/assets/icon-512.png" alt="">
+    <h1>Let's race</h1>
+    <div id="ok">
+      <p>A friend sent you their <b>Hometown Kart</b> friend link. Open it in the game and you're friends straight away: you'll see when they're racing, and can join in.</p>
+      <a class="btn primary" id="open" href="#">Open Hometown Kart</a>
+      <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli">Get it on Google Play</a>
+      <p class="small">Once Hometown Kart is installed and you've signed in, the game asks if you'd like to add them.</p>
+    </div>
+    <p id="bad" class="small" hidden>This friend link looks broken. Ask your friend to send it again, or find them in the game: <b>Race with friends</b>, <b>Friends</b>, then <b>Add a friend</b>.</p>
+  </main>
+  <footer>
+    <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
+    <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
+  </footer>
+<script>
+  // /f/?t=TOKEN: a player's friend link (the game opens it itself when installed; this page is for everyone else)
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var tok = q.get("t") || "";
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(tok)) {
+      document.getElementById("ok").hidden = true;
+      document.getElementById("bad").hidden = false;
+      return;
+    }
+    document.getElementById("open").href = "hometownkart://f/" + tok;
+    document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli&referrer=" +
+      encodeURIComponent("f=" + tok + "&utm_source=friend&utm_medium=" + (q.get("s") || "link").replace(/[^a-z]/g, ""));
+  })();
+</script>
+</body>
+</html>

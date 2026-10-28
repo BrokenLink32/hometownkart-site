@@ -14,12 +14,14 @@
     <h1>Your friends are racing</h1>
     <p>See who's online, answer friend requests and join their races in <b>Hometown Kart</b>.</p>
     <a class="btn primary" href="hometownkart://friends">Open Hometown Kart</a>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dfriends">Get it on Google Play</a>
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dfriends">Get it on Google Play</a>
     <p class="small">On a PC or an Xbox: open Hometown Kart, then <b>Race with friends</b> and <b>Friends</b>.</p>
   </main>
   <footer>
     <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
     <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
   </footer>
+<script src="/assets/stores.js"></script>
+<script>HK_STORES.button(document.getElementById("play"), "utm_source=friends");</script>
 </body>
 </html>

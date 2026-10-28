@@ -26,7 +26,7 @@
       <div class="code"><span>Race code</span><b id="code">------</b></div>
       <a class="btn primary" id="open" href="#">Open Hometown Kart</a>
       <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli">Get it on Google Play</a>
-      <p class="small">Once Hometown Kart is installed, the game takes you straight to this race.</p>
+      <p class="small" id="after">Once Hometown Kart is installed, the game takes you straight to this race.</p>
       <p class="small">On a PC or an Xbox: open Hometown Kart, choose <b>Race with friends</b>, then <b>Join with a code</b> and type <b id="code2">the code</b>.</p>
     </div>
     <p id="bad" class="small" hidden>This invite link looks broken. Ask your friend to send it again, or type their race code in the game: <b>Race with friends</b>, then <b>Join with a code</b>.</p>
@@ -35,9 +35,11 @@
     <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
     <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
   </footer>
+<script src="/assets/stores.js"></script>
 <script>
-  // /r/?c=CODE[&i=INVITE][&s=channel]: the game opens this link itself when it's installed (Android App Links); this page
-  // is for everyone else: open the game by its own link, or install it with the code in the install referrer
+  // /r/?c=CODE[&i=INVITE][&s=channel]: the game opens this link itself when it's installed (Android App Links, iPhone
+  // universal links); this page is for everyone else: open the game by its own link, or install it (Google Play: with the
+  // code in the install referrer)
   (function () {
     var q = new URLSearchParams(location.search);
     var code = (q.get("c") || "").toUpperCase().replace(/0/g, "O").replace(/1/g, "I");
@@ -51,8 +53,10 @@
     document.getElementById("code").textContent = code;
     document.getElementById("code2").textContent = code;
     document.getElementById("open").href = "hometownkart://r/" + code + (inv ? "?i=" + encodeURIComponent(inv) : "");
-    document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli&referrer=" +
-      encodeURIComponent("r=" + code + "&utm_source=" + (q.get("s") || "link").replace(/[^a-z]/g, "") + "&utm_medium=invite&utm_campaign=race");
+    HK_STORES.button(document.getElementById("play"),
+      "r=" + code + "&utm_source=" + (q.get("s") || "link").replace(/[^a-z]/g, "") + "&utm_medium=invite&utm_campaign=race");
+    // (the App Store passes nothing on to the game: the link is tapped again after installing)
+    if (HK_STORES.ios) document.getElementById("after").textContent = "Once it's installed, tap your friend's invite link again to go straight to this race.";
   })();
 </script>
 </body>

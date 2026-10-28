@@ -26,6 +26,7 @@ p { margin: 0 0 14px; color: #d9e2f5; }
 .btn:hover { border-color: var(--sun); color: var(--sun); }
 .btn.primary { background: var(--sun); color: var(--navy); border-color: var(--sun); box-shadow: 0 4px 0 #c99a12; }
 .btn.primary:hover { color: var(--navy); filter: brightness(1.05); }
+.btn.soon, .btn.soon:hover { opacity: .6; border-color: rgba(255, 252, 245, .35); color: var(--cream); cursor: default; }   /* not in a store yet (stores.js) */
 form { text-align: left; }
 label { display: block; font-size: 14px; color: #c4d0ea; margin: 0 0 6px; }
 input[type=password] { width: 100%; padding: 13px 14px; margin: 0 0 14px; border-radius: 12px; border: 2px solid rgba(255, 252, 245, .25);

@@ -25,7 +25,7 @@
       <p>A friend sent you their <b>Hometown Kart</b> friend link. Open it in the game and you're friends straight away: you'll see when they're racing, and can join in.</p>
       <a class="btn primary" id="open" href="#">Open Hometown Kart</a>
       <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli">Get it on Google Play</a>
-      <p class="small">Once Hometown Kart is installed and you've signed in, the game asks if you'd like to add them.</p>
+      <p class="small" id="after">Once Hometown Kart is installed and you've signed in, the game asks if you'd like to add them.</p>
     </div>
     <p id="bad" class="small" hidden>This friend link looks broken. Ask your friend to send it again, or find them in the game: <b>Race with friends</b>, <b>Friends</b>, then <b>Add a friend</b>.</p>
   </main>
@@ -33,6 +33,7 @@
     <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
     <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
   </footer>
+<script src="/assets/stores.js"></script>
 <script>
   // /f/?t=TOKEN: a player's friend link (the game opens it itself when installed; this page is for everyone else)
   (function () {
@@ -44,8 +45,10 @@
       return;
     }
     document.getElementById("open").href = "hometownkart://f/" + tok;
-    document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli&referrer=" +
-      encodeURIComponent("f=" + tok + "&utm_source=" + (q.get("s") || "link").replace(/[^a-z]/g, "") + "&utm_medium=invite&utm_campaign=friend");
+    HK_STORES.button(document.getElementById("play"),
+      "f=" + tok + "&utm_source=" + (q.get("s") || "link").replace(/[^a-z]/g, "") + "&utm_medium=invite&utm_campaign=friend");
+    // (the App Store passes nothing on to the game: the link is tapped again after installing)
+    if (HK_STORES.ios) document.getElementById("after").textContent = "Once it's installed and you've signed in, tap your friend's link again and the game asks if you'd like to add them.";
   })();
 </script>
 </body>

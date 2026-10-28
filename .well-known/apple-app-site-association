@@ -1,0 +1,29 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "9AXRCT32ZW.com.hometownkart.bulli"
+        ],
+        "components": [
+          {
+            "/": "/r/*",
+            "comment": "a race invite"
+          },
+          {
+            "/": "/f/*",
+            "comment": "a friend link"
+          },
+          {
+            "/": "/friends*",
+            "comment": "the Friends page"
+          },
+          {
+            "/": "/t/*",
+            "comment": "a track's page"
+          }
+        ]
+      }
+    ]
+  }
+}

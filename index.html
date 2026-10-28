@@ -45,7 +45,8 @@
   .hero p.lede { font-size: 19px; margin: 0 0 28px; color: #d9e2f5; max-width: 34em; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font: 17px/1 var(--display); text-decoration: none; }
-  .btn.soon { background: var(--sun); color: var(--navy); box-shadow: 0 4px 0 #c99a12; }
+  .btn.go { background: var(--sun); color: var(--navy); box-shadow: 0 4px 0 #c99a12; }
+  .btn.later { opacity: .6; cursor: default; }
   .btn.ghost { border: 2px solid rgba(255,252,245,.35); color: var(--cream); }
   .btn.ghost:hover { border-color: var(--sun); color: var(--sun); }
   .hero .art { position: relative; }
@@ -118,7 +119,8 @@
         <h1>Kart racing on the <em>real streets</em> of Bulli</h1>
         <p class="lede">Race round a 2.7 km loop of Bulli on the NSW South Coast. Drift for mini-turbos, dodge the roos and the wheelie bins, smash your kart to bits, and race up to eight players online.</p>
         <div class="cta">
-          <span class="btn soon" aria-disabled="true">Coming soon to Google Play</span>
+          <a class="btn go" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dwebsite">Get it on Google Play</a>
+          <a class="btn ghost later" id="appstore" aria-disabled="true">Coming soon to iPhone</a>
           <a class="btn ghost" href="#screens">See it in action</a>
         </div>
         <p class="note">No ads.</p>
@@ -185,5 +187,21 @@
     </nav>
   </div>
 </footer>
+<script src="/assets/stores.js"></script>
+<script>
+  // the store buttons (assets/stores.js): the App Store once the iPhone version is live, and first on an iPhone or iPad;
+  // Google Play's referrer carries the link's invite tags (the game shared from an iPhone links here: /?s=share&utm_...)
+  (function () {
+    var play = document.getElementById("play"), apple = document.getElementById("appstore");
+    var q = new URLSearchParams(location.search), tags = [];
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      var v = (q.get(k) || "").replace(/[^A-Za-z0-9_-]/g, "");
+      if (v) tags.push(k + "=" + v);
+    });
+    play.href = HK_STORES.play(tags.length ? tags.join("&") : "utm_source=website");
+    if (HK_STORES.appStore) { apple.href = HK_STORES.appStore; apple.textContent = "Download on the App Store"; apple.classList.remove("later"); apple.removeAttribute("aria-disabled"); }
+    if (HK_STORES.ios) { apple.classList.replace("ghost", "go"); play.classList.replace("go", "ghost"); play.parentNode.insertBefore(apple, play); }
+  })();
+</script>
 </body>
 </html>

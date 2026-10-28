@@ -20,12 +20,14 @@
     <h1>Bulli – Sandon Point</h1>
     <p>2.7 km of the real Bulli: up the coast past Sandon Point, round the hairpin and back through the neighbourhood.</p>
     <a class="btn primary" href="hometownkart://t/bulli">Open Hometown Kart</a>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dtrack">Get it on Google Play</a>
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dtrack">Get it on Google Play</a>
     <p class="small"><a href="/">More about Hometown Kart</a></p>
   </main>
   <footer>
     <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
     <p><a href="/">Hometown Kart</a> · <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a></p>
   </footer>
+<script src="/assets/stores.js"></script>
+<script>HK_STORES.button(document.getElementById("play"), "utm_source=track");</script>
 </body>
 </html>

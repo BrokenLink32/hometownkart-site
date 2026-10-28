@@ -52,7 +52,7 @@
     document.getElementById("code2").textContent = code;
     document.getElementById("open").href = "hometownkart://r/" + code + (inv ? "?i=" + encodeURIComponent(inv) : "");
     document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli&referrer=" +
-      encodeURIComponent("r=" + code + "&utm_source=invite&utm_medium=" + (q.get("s") || "link").replace(/[^a-z]/g, ""));
+      encodeURIComponent("r=" + code + "&utm_source=" + (q.get("s") || "link").replace(/[^a-z]/g, "") + "&utm_medium=invite&utm_campaign=race");
   })();
 </script>
 </body>

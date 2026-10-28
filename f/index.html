@@ -45,7 +45,7 @@
     }
     document.getElementById("open").href = "hometownkart://f/" + tok;
     document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli&referrer=" +
-      encodeURIComponent("f=" + tok + "&utm_source=friend&utm_medium=" + (q.get("s") || "link").replace(/[^a-z]/g, ""));
+      encodeURIComponent("f=" + tok + "&utm_source=" + (q.get("s") || "link").replace(/[^a-z]/g, "") + "&utm_medium=invite&utm_campaign=friend");
   })();
 </script>
 </body>

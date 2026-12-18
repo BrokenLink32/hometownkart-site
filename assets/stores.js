@@ -3,7 +3,7 @@
 // APP_STORE_ID: the app's Apple ID (App Store Connect › the app › App Information › Apple ID, digits only). Empty until the
 // iPhone version is live: iPhones and iPads then see "Coming soon to iPhone" instead of a store button.
 var HK_STORES = (function () {
-  var APP_STORE_ID = "";
+  var APP_STORE_ID = "6827880312";
   var PLAY = "https://play.google.com/store/apps/details?id=com.hometownkart.bulli";
   // iPadOS asks for desktop sites: it reads as a Mac with a touch screen
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);

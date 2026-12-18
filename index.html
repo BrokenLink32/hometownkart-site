@@ -2,207 +2,297 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hometown Kart – kart racing on the real streets of Bulli</title>
-<meta name="description" content="Race karts round a 2.7 km loop of the real Bulli, NSW: drift for mini-turbos, dodge the roos and the wheelie bins, and race real players online.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hometown Kart – race your mates on the real streets of Bulli</title>
+<meta name="description" content="Bulli is now a kart track. Race your mates round Trinity Row, Sandon Point and the Princes Hwy, dodge the magpies, roos and cockies, and fly over the Sea Cliff Bridge. Out now on iPhone and Android.">
+<meta name="theme-color" content="#091024">
+<link rel="canonical" href="https://hometownkart.bitscience.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hometown Kart">
-<meta property="og:title" content="Hometown Kart">
-<meta property="og:description" content="Kart racing on the real streets of Bulli, NSW: drift, boost and dodge the roos.">
+<meta property="og:title" content="Bulli is now a kart track">
+<meta property="og:description" content="Race your mates on the real streets of Bulli. Out now on iPhone and Android.">
 <meta property="og:url" content="https://hometownkart.bitscience.ai/">
-<meta property="og:image" content="https://hometownkart.bitscience.ai/assets/hero.png">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="500">
+<meta property="og:image" content="https://hometownkart.bitscience.ai/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <meta name="apple-itunes-app" content="app-id=6827880312">
 <link rel="apple-touch-icon" href="/assets/icon-512.png">
-<style>
-  :root {
-    --navy: #121f3d; --navy-2: #1a2b52; --sun: #ffcc2e; --coral: #ff6b54; --sea: #33c7db; --cream: #fffcf5;
-    --ink: #121f3d; --muted: #4a5875; --card: #ffffff; --line: #e6e1d4;
-    --display: "Arial Rounded MT Bold", "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif;
-    --body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.55 var(--body); }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-  header.top { background: var(--navy); color: var(--cream); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 22px/1 var(--display); letter-spacing: .01em; }
-  .brand img { width: 40px; height: 40px; border-radius: 10px; }
-  nav.links { display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
-  nav.links a { text-decoration: none; opacity: .85; }
-  nav.links a:hover { opacity: 1; color: var(--sun); }
-
-  .hero { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); color: var(--cream); overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
-  .hero h1 { font: 52px/1.05 var(--display); margin: 0 0 18px; letter-spacing: -.01em; }
-  .hero h1 em { font-style: normal; color: var(--sun); }
-  .hero p.lede { font-size: 19px; margin: 0 0 28px; color: #d9e2f5; max-width: 34em; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font: 17px/1 var(--display); text-decoration: none; }
-  .btn.go { background: var(--sun); color: var(--navy); box-shadow: 0 4px 0 #c99a12; }
-  .btn.later { opacity: .6; cursor: default; }
-  .btn.ghost { border: 2px solid rgba(255,252,245,.35); color: var(--cream); }
-  .btn.ghost:hover { border-color: var(--sun); color: var(--sun); }
-  .hero .art { position: relative; }
-  .hero .art img { border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.45); transform: rotate(1.5deg); }
-  .hero .note { margin-top: 14px; font-size: 14px; color: #aab8d6; }
-
-  section { padding: 72px 0; }
-  h2 { font: 36px/1.15 var(--display); margin: 0 0 12px; }
-  .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
-
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px 22px; position: relative; overflow: hidden; }
-  .feature::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--accent, var(--sun)); }
-  .feature h3 { font: 21px/1.2 var(--display); margin: 6px 0 8px; }
-  .feature p { margin: 0; color: var(--muted); font-size: 16px; }
-  .f1 { --accent: var(--sun); } .f2 { --accent: var(--coral); } .f3 { --accent: var(--sea); }
-  .f4 { --accent: var(--coral); } .f5 { --accent: var(--sea); } .f6 { --accent: var(--sun); }
-
-  .shots-band { background: var(--navy); color: var(--cream); }
-  .shots-band .sub { color: #c4d0ea; }
-  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .shots figure { margin: 0; }
-  .shots img { border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; border: 1px solid rgba(255,255,255,.08); }
-  .shots figcaption { font-size: 14px; color: #aab8d6; margin-top: 8px; }
-
-  .place .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-  .place ul { margin: 0; padding-left: 20px; color: var(--muted); }
-  .place li { margin: 6px 0; }
-  .pill { display: inline-block; background: var(--sea); color: var(--navy); font: 14px/1 var(--display); padding: 8px 12px; border-radius: 999px; margin-bottom: 14px; }
-
-  footer { background: var(--navy); color: #c4d0ea; font-size: 15px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; }
-  footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--sun); }
-  footer .safety { flex-basis: 100%; order: 3; color: #d9e2f5; }
-
-  @media (max-width: 900px) {
-    .hero .wrap, .place .wrap { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 40px; }
-    .features, .shots { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 600px) {
-    nav.links { display: none; }
-    .hero .wrap { padding-top: 36px; padding-bottom: 48px; }
-    .hero h1 { font-size: 34px; }
-    section { padding: 52px 0; }
-    h2 { font-size: 28px; }
-    .features, .shots { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="preload" href="/assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/video/hero_9x16.webp" as="image" media="(orientation: portrait)">
+<link rel="preload" href="/assets/video/hero_16x9.webp" as="image" media="(orientation: landscape)">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoGame", "name": "Hometown Kart", "url": "https://hometownkart.bitscience.ai/",
+ "image": "https://hometownkart.bitscience.ai/assets/og.jpg", "description": "Kart racing on the real streets of Bulli, NSW: race your mates round Trinity Row and Sandon Point and over the Sea Cliff Bridge.",
+ "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "genre": "Racing",
+ "publisher": {"@type": "Organization", "name": "Dev404 Systems"},
+ "sameAs": ["https://apps.apple.com/app/id6827880312", "https://play.google.com/store/apps/details?id=com.hometownkart.bulli",
+            "https://www.instagram.com/hometownkart", "https://www.tiktok.com/@hometownkart", "https://www.youtube.com/@hometownkart", "https://x.com/hometownkart"]}
+</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Hometown Kart</a>
-    <nav class="links">
-      <a href="#features">Features</a>
-      <a href="#screens">Screens</a>
-      <a href="#bulli">The track</a>
-      <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/">Support</a>
-    </nav>
-  </div>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="Hometown Kart home">
+    <img src="/assets/brand/badge-96.png" width="44" height="44" alt="">
+    <span class="logo-word">Hometown <b>Kart</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#track">The track</a><a href="#locals">The locals</a><a href="#garage">Racers</a><a href="#mates">Mates</a><a href="#watch">Watch</a>
+  </nav>
+  <a class="btn btn-sm btn-go" data-store="auto" href="#get"><span data-store-short>Get the game</span></a>
 </header>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Kart racing on the <em>real streets</em> of Bulli</h1>
-        <p class="lede">Race round a 2.7 km loop of Bulli on the NSW South Coast. Drift for mini-turbos, dodge the roos and the wheelie bins, smash your kart to bits, and race up to eight players online.</p>
-        <div class="cta">
-          <a class="btn go" id="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dwebsite">Get it on Google Play</a>
-          <a class="btn ghost later" id="appstore" aria-disabled="true">Coming soon to iPhone</a>
-          <a class="btn ghost" href="#screens">See it in action</a>
-        </div>
-        <p class="note">No ads.</p>
-      </div>
-      <div class="art"><img src="/assets/hero.png" width="1024" height="500" alt="Sunny the cockatoo racing a yellow kart past Bulli beach"></div>
+<main id="main">
+
+<!-- ============================================================ HERO -->
+<section class="hero" id="top" aria-label="Hometown Kart">
+  <video class="hero-video" id="heroVideo" muted playsinline loop preload="none" poster="/assets/video/hero_9x16.webp" aria-hidden="true"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="kicker reveal" style="--d:0s"><svg class="pin-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Bulli, NSW</p>
+    <h1 class="hero-title">
+      <span class="bw bw-xl slam" style="--d:.05s">Bulli</span>
+      <span class="bw bw-sm slam" style="--d:.2s">is now a</span>
+      <span class="bw bw-md slam" style="--d:.3s">kart track</span>
+    </h1>
+    <p class="hero-sub reveal" style="--d:.42s">Race your mates round Trinity Row, Sandon Point and the beach road, dodge the magpies, and fly over the Sea Cliff Bridge.</p>
+    <div class="hero-cta reveal" style="--d:.5s">
+      <a class="btn btn-go btn-store" data-store="auto" href="#get">
+        <img src="/assets/brand/app-icon-96.webp" width="46" height="46" alt="">
+        <span><small data-store-line>Out now on iPhone &amp; Android</small><b data-store-label>Get the game</b></span>
+      </a>
+      <a class="btn btn-ghost btn-store only-desktop" data-store="other" href="#get"><span><small data-other-line>Also on</small><b data-other-label>Google Play</b></span></a>
     </div>
   </div>
+  <a class="scroll-cue" href="#track" aria-label="Scroll down"><span></span></a>
+</section>
 
-  <section id="features">
-    <div class="wrap">
-      <h2>Small town. Big race.</h2>
-      <p class="sub">Everything you'd see on a drive round Bulli is in the race, and most of it is in your way.</p>
-      <div class="features">
-        <div class="feature f1"><h3>Drift, boost, launch</h3><p>Drift through the bends for mini-turbos, hit the boost pads and fly off the ramps.</p></div>
-        <div class="feature f2"><h3>Throw the local stuff</h3><p>Pinecones, boomerangs, seaweed on the road, and a magpie you can send after the leader.</p></div>
-        <div class="feature f3"><h3>Mind the locals</h3><p>Kangaroos crossing Blackall Street, wheelie bins on bin night, cockatoos on lap 2 and magpies swooping in spring.</p></div>
-        <div class="feature f4"><h3>Smash 'em up</h3><p>Hit hard enough and your kart flies to bits in a cartoon puff, then pops back together on the track.</p></div>
-        <div class="feature f5"><h3>Race real people</h3><p>Up to eight racers online on the Sydney server, with AI filling the grid, a leaderboard and a lap record.</p></div>
-        <div class="feature f6"><h3>Your driver, your kart</h3><p>Sunny the cockatoo, Gala the galah, Kooka the kookaburra or Lori the lorikeet, in the kart and colours you pick.</p></div>
+<!-- ============================================================ TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="tick tick-a"><div class="tick-run">
+    <span>Trinity Row</span><i>✦</i><span>Sandon Point</span><i>✦</i><span>Bulli Beach</span><i>✦</i><span>Princes Hwy</span><i>✦</i><span>Slacky Creek</span><i>✦</i><span>Sea Cliff Bridge</span><i>✦</i>
+    <span>Trinity Row</span><i>✦</i><span>Sandon Point</span><i>✦</i><span>Bulli Beach</span><i>✦</i><span>Princes Hwy</span><i>✦</i><span>Slacky Creek</span><i>✦</i><span>Sea Cliff Bridge</span><i>✦</i>
+  </div></div>
+  <div class="tick tick-b"><div class="tick-run">
+    <span>Drift</span><i>✦</i><span>Boost</span><i>✦</i><span>Dodge the magpies</span><i>✦</i><span>Duck the cockies</span><i>✦</i><span>Mind the roos</span><i>✦</i><span>Race your mates</span><i>✦</i>
+    <span>Drift</span><i>✦</i><span>Boost</span><i>✦</i><span>Dodge the magpies</span><i>✦</i><span>Duck the cockies</span><i>✦</i><span>Mind the roos</span><i>✦</i><span>Race your mates</span><i>✦</i>
+  </div></div>
+</div>
+
+<!-- ============================================================ THE MAP: scroll to draw the lap -->
+<section class="mapstory" id="track" aria-labelledby="track-h">
+  <div class="map-stage">
+    <picture class="map-img">
+      <source type="image/avif" srcset="/assets/img/map-720.avif 720w, /assets/img/map.avif 1080w" sizes="(min-width: 900px) 50vw, 100vw">
+      <source type="image/webp" srcset="/assets/img/map-720.webp 720w, /assets/img/map.webp 1080w" sizes="(min-width: 900px) 50vw, 100vw">
+      <img src="/assets/img/map.webp" width="1080" height="1920" alt="Bulli from the sky at sunset, from the sea to the escarpment" decoding="async">
+    </picture>
+    <svg class="map-svg" id="mapSvg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="rl-shadow" id="rlShadow" d=""/>
+      <path class="rl-ink" id="rlInk" d=""/>
+      <path class="rl-core" id="rlCore" d=""/>
+      <g id="mapPins"></g>
+      <g id="mapKart"><circle class="kart-glow" r="64"/></g>
+    </svg>
+    <div class="kart-sprite" id="kartSprite" aria-hidden="true"></div>
+    <div class="map-head">
+      <p class="eyebrow">The track</p>
+      <h2 id="track-h" class="bw bw-lg">Your streets.<br><span class="yellow">Your track.</span></h2>
+    </div>
+    <div class="lap-meter" aria-hidden="true"><span>Lap</span><b id="lapPct">0%</b><i><em id="lapBar"></em></i></div>
+    <div class="map-caps">
+      <p class="map-cap is-on" data-at="0"><b>Trinity Row</b>Off the line and flat out up the coast.</p>
+      <p class="map-cap" data-at="slacky_creek"><b>Slacky Creek</b>Past the creek and the surf, with the cockies overhead.</p>
+      <p class="map-cap" data-at="sandon_point"><b>Sandon Point</b>Round the hairpin by the boatsheds. Drift it.</p>
+      <p class="map-cap" data-at="princes_hwy"><b>Princes Hwy</b>Up through the shops and past the Heritage Hotel.</p>
+      <p class="map-cap" data-at="bulli_beach"><b>Bulli Beach</b>Home along the beach. Who's got the lap?</p>
+      <p class="map-cap" data-at="end"><b>One lap of the real Bulli</b>Every street you know. <a href="#get">Now race it.</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ THE LOCALS -->
+<section class="locals" id="locals" aria-labelledby="locals-h">
+  <div class="wrap">
+    <p class="eyebrow">Swooping season</p>
+    <h2 id="locals-h" class="bw bw-lg">Meet Bulli's <span class="yellow">locals</span></h2>
+    <p class="lede">They were here first, and they don't give way.</p>
+  </div>
+  <div class="cards" id="localCards" tabindex="0" aria-label="Bulli's locals. Swipe for more.">
+    <article class="local" style="--acc:#FF5A3C">
+      <picture><source type="image/avif" srcset="/assets/img/locals/magpie.avif"><img src="/assets/img/locals/magpie.webp" width="660" height="880" alt="A magpie swooping with its wings spread" loading="lazy" decoding="async"></picture>
+      <div class="local-top"><span class="chip">Local #1</span><p class="punch">Has seen you.</p></div>
+      <div class="local-panel"><h3 class="bw">The Magpie</h3><p class="where">Swooping season</p>
+        <p class="threat">Threat <span class="pips" data-n="5" data-of="5"></span></p></div>
+    </article>
+    <article class="local" style="--acc:#FFD21D">
+      <picture><source type="image/avif" srcset="/assets/img/locals/roo.avif"><img src="/assets/img/locals/roo.webp" width="660" height="880" alt="A kangaroo bounding across the road" loading="lazy" decoding="async"></picture>
+      <div class="local-top"><span class="chip">Local #2</span><p class="punch">Doesn't give way.</p></div>
+      <div class="local-panel"><h3 class="bw">The Roo</h3><p class="where">Blackall St</p>
+        <p class="threat">Threat <span class="pips" data-n="4" data-of="5"></span></p></div>
+    </article>
+    <article class="local" style="--acc:#3CBED2">
+      <picture><source type="image/avif" srcset="/assets/img/locals/cockies.avif"><img src="/assets/img/locals/cockies.webp" width="660" height="880" alt="Cockatoos flying low over the beach road" loading="lazy" decoding="async"></picture>
+      <div class="local-top"><span class="chip">Local #3</span><p class="punch">Travel in gangs.</p></div>
+      <div class="local-panel"><h3 class="bw">The Cockies</h3><p class="where">Bulli Beach</p>
+        <p class="threat">Threat <span class="pips" data-n="3" data-of="5"></span></p></div>
+    </article>
+    <article class="local local-mates" style="--acc:#F2709C">
+      <picture><source type="image/avif" srcset="/assets/img/locals/mates.avif"><img src="/assets/img/locals/mates.webp" width="660" height="880" alt="Three karts racing side by side" loading="lazy" decoding="async"></picture>
+      <div class="local-top"><span class="chip">Local #4</span><p class="punch">The worst of the lot.</p></div>
+      <div class="local-panel"><h3 class="bw">Your Mates</h3><p class="where">Trinity Row</p>
+        <p class="threat">Threat <span class="pips" data-n="6" data-of="5"></span></p></div>
+    </article>
+  </div>
+  <div class="card-dots" id="cardDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- ============================================================ THE GARAGE: drag to spin -->
+<section class="garage" id="garage" aria-labelledby="garage-h">
+  <div class="garage-glow" id="garageGlow" aria-hidden="true"></div>
+  <div class="wrap garage-in">
+    <div class="garage-copy">
+      <p class="eyebrow">Pick your racer</p>
+      <h2 id="garage-h" class="bw bw-lg"><span id="drvName" class="yellow">Sunny</span></h2>
+      <p class="lede" id="drvLine">The sulphur-crested cockatoo. Loud, fast and first to the bakery.</p>
+      <div class="drivers" role="tablist" aria-label="Drivers">
+        <button type="button" role="tab" aria-selected="true" data-drv="sunny" style="--c:#FFC21C">Sunny</button>
+        <button type="button" role="tab" aria-selected="false" data-drv="gala" style="--c:#EE6E97">Gala</button>
+        <button type="button" role="tab" aria-selected="false" data-drv="kooka" style="--c:#C9733F">Kooka</button>
+        <button type="button" role="tab" aria-selected="false" data-drv="lori" style="--c:#3E6BFF">Lori</button>
       </div>
     </div>
-  </section>
+    <div class="turntable">
+      <div class="tt-floor" aria-hidden="true"></div>
+      <div class="spinner" id="spinner" role="img" aria-label="Sunny's kart. Drag to spin it."></div>
+      <p class="tt-hint" id="ttHint"><span aria-hidden="true">⟲</span> Drag to spin</p>
+    </div>
+  </div>
+</section>
 
-  <section id="screens" class="shots-band">
-    <div class="wrap">
-      <h2>On the track</h2>
-      <p class="sub">Touch controls with auto-accelerate on phones, or plug in a controller.</p>
-      <div class="shots">
-        <figure><img src="/assets/shots/racing.jpg" loading="lazy" alt="Racing along the coast road"><figcaption>Leading the pack past the houses</figcaption></figure>
-        <figure><img src="/assets/shots/boost.jpg" loading="lazy" alt="A kart boosting"><figcaption>Boost pads and mini-turbos</figcaption></figure>
-        <figure><img src="/assets/shots/magpie_swoop.jpg" loading="lazy" alt="A magpie swooping at a kart"><figcaption>Swooping season</figcaption></figure>
-        <figure><img src="/assets/shots/smashed.jpg" loading="lazy" alt="A kart smashed to bits"><figcaption>One knock too many</figcaption></figure>
-        <figure><img src="/assets/shots/garage.jpg" loading="lazy" alt="The garage with driver and kart choices"><figcaption>Pick your driver and colours</figcaption></figure>
-        <figure><img src="/assets/shots/freecam_beach.jpg" loading="lazy" alt="Bulli beach from the free camera"><figcaption>Explore Bulli at your own pace</figcaption></figure>
+<!-- ============================================================ RACE YOUR MATES -->
+<section class="mates" id="mates" aria-labelledby="mates-h">
+  <div class="wrap mates-in">
+    <div class="mates-copy">
+      <p class="eyebrow">Race your mates</p>
+      <h2 id="mates-h" class="bw bw-lg">Send one link.<br><span class="yellow">Settle it.</span></h2>
+      <ol class="steps">
+        <li><b>1</b><span>Make a room and send your mates one link, in any chat.</span></li>
+        <li><b>2</b><span>They tap it, and the game opens straight into your race.</span></li>
+        <li><b>3</b><span>Up to eight of you on the grid. Bragging rights to the winner.</span></li>
+      </ol>
+    </div>
+    <div class="phone chat" id="chat" aria-hidden="true">
+      <div class="chat-head"><i></i><span><b>The Bulli crew</b><small>4 members</small></span></div>
+      <div class="chat-body">
+        <p class="msg me">Race me round Bulli 🏁</p>
+        <div class="msg me linkcard"><img src="/assets/og.jpg" alt="" loading="lazy" width="1200" height="630"><span><b>Join my race in Hometown Kart</b><small>hometownkart.bitscience.ai</small></span></div>
+        <p class="msg them"><em>Jacko</em>you're on</p>
+        <p class="msg them"><em>Mel</em>bet you can't get round Sandon Point</p>
+        <p class="msg them"><em>Dazza</em>in. first to Wombarra?</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="bulli" class="place">
-    <div class="wrap">
-      <div>
-        <span class="pill">Bulli, NSW</span>
-        <h2>A real place, one lap at a time</h2>
-        <p class="sub">The track follows real streets, rebuilt from the map, and Bulli's real sky: live time of day and weather, with rain making the roads slippery.</p>
-        <ul>
-          <li>Up Trinity Row and Blackall Street, past the beach</li>
-          <li>Round the Sandon Point headland and its hairpin</li>
-          <li>Back through the neighbourhood's streets, paths and parks</li>
-        </ul>
-      </div>
-      <img src="/assets/shots/sandon_point.jpg" loading="lazy" alt="Karts racing at Sandon Point" style="border-radius:18px">
+<!-- ============================================================ TWO TRACKS -->
+<section class="tracks" aria-labelledby="tracks-h">
+  <div class="wrap">
+    <p class="eyebrow">Two tracks</p>
+    <h2 id="tracks-h" class="bw bw-lg">The lap and <span class="yellow">the bridge</span></h2>
+  </div>
+  <div class="wrap track-cards">
+    <article class="track">
+      <video class="lazy-vid" muted playsinline loop preload="none" poster="/assets/video/track_bulli.webp" data-src="/assets/video/track_bulli.mp4" aria-hidden="true"></video>
+      <div class="track-in"><span class="chip chip-yellow">The lap</span><h3 class="bw">Bulli</h3>
+        <p>Trinity Row, Slacky Creek, the Sandon Point hairpin and the Princes Hwy, with the beach on one side and the escarpment on the other.</p></div>
+    </article>
+    <article class="track">
+      <video class="lazy-vid" muted playsinline loop preload="none" poster="/assets/video/track_seacliff.webp" data-src="/assets/video/track_seacliff.mp4" aria-hidden="true"></video>
+      <div class="track-in"><span class="chip chip-coral">The sprint</span><h3 class="bw">Sea Cliff Bridge</h3>
+        <p>9.6 km of the real coast road: from Bald Hill down Lawrence Hargrave Drive, past the cockies at Coalcliff and over the bridge to Wombarra.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ FEATURES -->
+<section class="feats" aria-labelledby="feats-h">
+  <div class="wrap">
+    <p class="eyebrow">What's in it</p>
+    <h2 id="feats-h" class="bw bw-lg">Small town. <span class="yellow">Big race.</span></h2>
+    <div class="feat-grid">
+      <div class="feat"><b class="feat-ico" aria-hidden="true">💨</b><h3>Drift and boost</h3><p>Drift the bends for mini-turbos, hit the boost pads and fly off the ramps.</p></div>
+      <div class="feat"><b class="feat-ico" aria-hidden="true">🪃</b><h3>Throw the local stuff</h3><p>Pinecones, boomerangs, seaweed on the road, and a magpie you can send after the leader.</p></div>
+      <div class="feat"><b class="feat-ico" aria-hidden="true">🌦️</b><h3>Bulli's real sky</h3><p>Live time of day and weather. When it rains in Bulli, the roads get slippery.</p></div>
+      <div class="feat"><b class="feat-ico" aria-hidden="true">💥</b><h3>Cartoon crashes</h3><p>Hit hard enough and your kart flies to bits, then pops back together on the track.</p></div>
+      <div class="feat"><b class="feat-ico" aria-hidden="true">🏁</b><h3>Race real people</h3><p>Up to eight racers online, with AI filling the grid, a leaderboard and a lap record.</p></div>
+      <div class="feat"><b class="feat-ico" aria-hidden="true">🎮</b><h3>Your way</h3><p>Touch controls with auto-accelerate on your phone, or plug in a controller.</p></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ============================================================ WATCH -->
+<section class="watch" id="watch" aria-labelledby="watch-h">
+  <div class="wrap">
+    <p class="eyebrow">See it in action</p>
+    <h2 id="watch-h" class="bw bw-lg">Hit <span class="yellow">play</span></h2>
+    <p class="lede">Tap a video to play it with sound.</p>
+  </div>
+  <div class="reels" id="reels">
+    <figure class="reel"><div class="reel-phone"><video playsinline preload="none" poster="/assets/video/short_track.webp" data-src="/assets/video/short_track.mp4"></video><button type="button" class="reel-play" aria-label="Play: Race the real Bulli"></button><i class="reel-bar"><em></em></i></div><figcaption>Race the real Bulli</figcaption></figure>
+    <figure class="reel"><div class="reel-phone"><video playsinline preload="none" poster="/assets/video/short_locals.webp" data-src="/assets/video/short_locals.mp4"></video><button type="button" class="reel-play" aria-label="Play: Meet Bulli's locals"></button><i class="reel-bar"><em></em></i></div><figcaption>Meet Bulli's locals</figcaption></figure>
+    <figure class="reel"><div class="reel-phone"><video playsinline preload="none" poster="/assets/video/short_mate.webp" data-src="/assets/video/short_mate.mp4"></video><button type="button" class="reel-play" aria-label="Play: Tag the mate you'd beat"></button><i class="reel-bar"><em></em></i></div><figcaption>Tag the mate you'd beat</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ GET IT -->
+<section class="get" id="get" aria-labelledby="get-h">
+  <div class="get-burst" aria-hidden="true"></div>
+  <div class="wrap get-in">
+    <img class="get-icon" src="/assets/brand/app-icon-256.webp" width="128" height="128" alt="The Hometown Kart app icon" loading="lazy">
+    <h2 id="get-h" class="bw bw-lg">Who's the fastest<br><span class="yellow">in Bulli?</span></h2>
+    <p class="lede">Out now on iPhone and Android. Get it, send one link and find out.</p>
+    <div class="badges">
+      <a class="badge" data-store="apple" href="https://apps.apple.com/app/id6827880312"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" width="180" height="60" alt="Download on the App Store" loading="lazy"></a>
+      <a class="badge badge-play" data-store="play" href="https://play.google.com/store/apps/details?id=com.hometownkart.bulli&amp;referrer=utm_source%3Dwebsite"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="232" height="90" alt="Get it on Google Play" loading="lazy"></a>
+    </div>
+    <ul class="socials" aria-label="Hometown Kart on social media">
+      <li><a href="https://www.instagram.com/hometownkart">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@hometownkart">TikTok</a></li>
+      <li><a href="https://www.youtube.com/@hometownkart">YouTube</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61595765196543">Facebook</a></li>
+      <li><a href="https://x.com/hometownkart">X</a></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 Hometown Kart &middot; Dev404 Systems</span>
-    <span class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</span>
-    <nav>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="/"><img src="/assets/brand/badge-96.png" width="40" height="40" alt=""><span class="logo-word">Hometown <b>Kart</b></span></a>
+    <p class="safety">Keep the racing in the game. On real roads, drive safely and follow the road rules.</p>
+    <nav aria-label="Help and legal">
       <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/">Support</a>
       <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/privacy.html">Privacy</a>
       <a href="https://brokenlink32.github.io/dev404system-legal/hometown-kart/delete-account.html">Delete your account</a>
     </nav>
+    <p class="fine">&copy; 2026 Dev404 Systems. Map data &copy; OpenStreetMap contributors (ODbL) and Microsoft Building Footprints (ODbL); terrain: Geoscience Australia, USGS, NOAA. App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</p>
   </div>
 </footer>
+
+<!-- the thumb bar: the store button, always within reach on a phone once the hero has scrolled away -->
+<div class="dock" id="dock">
+  <img src="/assets/brand/app-icon-96.webp" width="44" height="44" alt="">
+  <span class="dock-t"><b>Hometown Kart</b><small>Race the real Bulli</small></span>
+  <a class="btn btn-go btn-sm" data-store="auto" href="#get"><span data-store-short>Get it</span></a>
+</div>
+
 <script src="/assets/stores.js"></script>
-<script>
-  // the store buttons (assets/stores.js): the App Store once the iPhone version is live, and first on an iPhone or iPad;
-  // Google Play's referrer carries the link's invite tags (the game shared from an iPhone links here: /?s=share&utm_...)
-  (function () {
-    var play = document.getElementById("play"), apple = document.getElementById("appstore");
-    var q = new URLSearchParams(location.search), tags = [];
-    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
-      var v = (q.get(k) || "").replace(/[^A-Za-z0-9_-]/g, "");
-      if (v) tags.push(k + "=" + v);
-    });
-    play.href = HK_STORES.play(tags.length ? tags.join("&") : "utm_source=website");
-    if (HK_STORES.appStore) { apple.href = HK_STORES.appStore; apple.textContent = "Download on the App Store"; apple.classList.remove("later"); apple.removeAttribute("aria-disabled"); }
-    if (HK_STORES.ios) { apple.classList.replace("ghost", "go"); play.classList.replace("go", "ghost"); play.parentNode.insertBefore(apple, play); }
-  })();
-</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

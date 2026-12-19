@@ -8,6 +8,9 @@ GoDaddy points the subdomain at `brokenlink32.github.io`).
   it runs only while the map is on screen); Bulli's locals (swipe cards with threat ratings); the drag-to-spin garage for the four drivers; a chat that shows
   how one link gets your mates into the race; the two tracks; the features; the three shorts; the store badges; a store
   button docked at the bottom of a phone's screen. `assets/site.css` and `assets/site.js` (no libraries).
+  - On phones (under 900 px wide) every section is one screen and snaps: one swipe moves exactly one section
+    (`.page`, `scroll-snap-type: y mandatory` with `scroll-snap-stop: always`). Each section is sized to fit; very short
+    phones drop a few secondary lines. The map's lap holds still while a finger is on the screen, so swipes never wait on it.
   - The store buttons (`assets/stores.js`, unchanged): the App Store on an iPhone or iPad, Google Play on Android (with
     the visit's utm tags in Play's install referrer, as before), both on a computer. The official badges load from Apple
     and Google. No analytics.

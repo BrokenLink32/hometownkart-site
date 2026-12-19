@@ -49,7 +49,7 @@
 <main id="main">
 
 <!-- ============================================================ HERO -->
-<section class="hero" id="top" aria-label="Hometown Kart">
+<section class="hero page" id="top" aria-label="Hometown Kart">
   <video class="hero-video" id="heroVideo" muted playsinline loop preload="none" poster="/assets/video/hero_9x16.webp" aria-hidden="true"></video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in">
@@ -68,23 +68,22 @@
       <a class="btn btn-ghost btn-store only-desktop" data-store="other" href="#get"><span><small data-other-line>Also on</small><b data-other-label>Google Play</b></span></a>
     </div>
   </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="tick tick-a"><div class="tick-run">
+      <span>Trinity Row</span><i>✦</i><span>Sandon Point</span><i>✦</i><span>Bulli Beach</span><i>✦</i><span>Princes Hwy</span><i>✦</i><span>Slacky Creek</span><i>✦</i><span>Sea Cliff Bridge</span><i>✦</i>
+      <span>Trinity Row</span><i>✦</i><span>Sandon Point</span><i>✦</i><span>Bulli Beach</span><i>✦</i><span>Princes Hwy</span><i>✦</i><span>Slacky Creek</span><i>✦</i><span>Sea Cliff Bridge</span><i>✦</i>
+    </div></div>
+    <div class="tick tick-b"><div class="tick-run">
+      <span>Drift</span><i>✦</i><span>Boost</span><i>✦</i><span>Dodge the magpies</span><i>✦</i><span>Duck the cockies</span><i>✦</i><span>Mind the roos</span><i>✦</i><span>Race your mates</span><i>✦</i>
+      <span>Drift</span><i>✦</i><span>Boost</span><i>✦</i><span>Dodge the magpies</span><i>✦</i><span>Duck the cockies</span><i>✦</i><span>Mind the roos</span><i>✦</i><span>Race your mates</span><i>✦</i>
+    </div></div>
+  </div>
   <a class="scroll-cue" href="#track" aria-label="Scroll down"><span></span></a>
 </section>
 
-<!-- ============================================================ TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="tick tick-a"><div class="tick-run">
-    <span>Trinity Row</span><i>✦</i><span>Sandon Point</span><i>✦</i><span>Bulli Beach</span><i>✦</i><span>Princes Hwy</span><i>✦</i><span>Slacky Creek</span><i>✦</i><span>Sea Cliff Bridge</span><i>✦</i>
-    <span>Trinity Row</span><i>✦</i><span>Sandon Point</span><i>✦</i><span>Bulli Beach</span><i>✦</i><span>Princes Hwy</span><i>✦</i><span>Slacky Creek</span><i>✦</i><span>Sea Cliff Bridge</span><i>✦</i>
-  </div></div>
-  <div class="tick tick-b"><div class="tick-run">
-    <span>Drift</span><i>✦</i><span>Boost</span><i>✦</i><span>Dodge the magpies</span><i>✦</i><span>Duck the cockies</span><i>✦</i><span>Mind the roos</span><i>✦</i><span>Race your mates</span><i>✦</i>
-    <span>Drift</span><i>✦</i><span>Boost</span><i>✦</i><span>Dodge the magpies</span><i>✦</i><span>Duck the cockies</span><i>✦</i><span>Mind the roos</span><i>✦</i><span>Race your mates</span><i>✦</i>
-  </div></div>
-</div>
 
 <!-- ============================================================ THE MAP: the kart drives the lap on its own (site.js) -->
-<section class="mapstory" id="track" aria-labelledby="track-h">
+<section class="mapstory page" id="track" aria-labelledby="track-h">
   <div class="map-stage">
     <picture class="map-img">
       <source type="image/avif" srcset="/assets/img/map-720.avif 720w, /assets/img/map.avif 1080w" sizes="(min-width: 900px) 50vw, 100vw">
@@ -96,7 +95,6 @@
       <path class="rl-ink" id="rlInk" d=""/>
       <path class="rl-core" id="rlCore" d=""/>
       <g id="mapPins"></g>
-      <g id="mapKart"><circle class="kart-glow" r="64"/></g>
     </svg>
     <div class="kart-sprite" id="kartSprite" aria-hidden="true"></div>
     <div class="map-head">
@@ -116,7 +114,7 @@
 </section>
 
 <!-- ============================================================ THE LOCALS -->
-<section class="locals" id="locals" aria-labelledby="locals-h">
+<section class="locals page" id="locals" aria-labelledby="locals-h">
   <div class="wrap">
     <p class="eyebrow">Swooping season</p>
     <h2 id="locals-h" class="bw bw-lg">Meet Bulli's <span class="yellow">locals</span></h2>
@@ -152,7 +150,7 @@
 </section>
 
 <!-- ============================================================ THE GARAGE: drag to spin -->
-<section class="garage" id="garage" aria-labelledby="garage-h">
+<section class="garage page" id="garage" aria-labelledby="garage-h">
   <div class="garage-glow" id="garageGlow" aria-hidden="true"></div>
   <div class="wrap garage-in">
     <div class="garage-copy">
@@ -175,7 +173,7 @@
 </section>
 
 <!-- ============================================================ RACE YOUR MATES -->
-<section class="mates" id="mates" aria-labelledby="mates-h">
+<section class="mates page" id="mates" aria-labelledby="mates-h">
   <div class="wrap mates-in">
     <div class="mates-copy">
       <p class="eyebrow">Race your mates</p>
@@ -200,7 +198,7 @@
 </section>
 
 <!-- ============================================================ TWO TRACKS -->
-<section class="tracks" aria-labelledby="tracks-h">
+<section class="tracks page" aria-labelledby="tracks-h">
   <div class="wrap">
     <p class="eyebrow">Two tracks</p>
     <h2 id="tracks-h" class="bw bw-lg">The lap and <span class="yellow">the bridge</span></h2>
@@ -220,7 +218,7 @@
 </section>
 
 <!-- ============================================================ FEATURES -->
-<section class="feats" aria-labelledby="feats-h">
+<section class="feats page" aria-labelledby="feats-h">
   <div class="wrap">
     <p class="eyebrow">What's in it</p>
     <h2 id="feats-h" class="bw bw-lg">Small town. <span class="yellow">Big race.</span></h2>
@@ -236,7 +234,7 @@
 </section>
 
 <!-- ============================================================ WATCH -->
-<section class="watch" id="watch" aria-labelledby="watch-h">
+<section class="watch page" id="watch" aria-labelledby="watch-h">
   <div class="wrap">
     <p class="eyebrow">See it in action</p>
     <h2 id="watch-h" class="bw bw-lg">Hit <span class="yellow">play</span></h2>
@@ -250,7 +248,7 @@
 </section>
 
 <!-- ============================================================ GET IT -->
-<section class="get" id="get" aria-labelledby="get-h">
+<section class="get page" id="get" aria-labelledby="get-h">
   <div class="get-burst" aria-hidden="true"></div>
   <div class="wrap get-in">
     <img class="get-icon" src="/assets/brand/app-icon-256.webp" width="128" height="128" alt="The Hometown Kart app icon" loading="lazy">

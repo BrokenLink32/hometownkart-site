@@ -77,7 +77,7 @@ h2.bw { display: block; transform-origin: left bottom; }
 
 /* ---------------------------------------------------------------- hero */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
-        padding: 110px var(--gut) calc(46px + env(safe-area-inset-bottom)); overflow: hidden; isolation: isolate; }
+        padding: 110px var(--gut) calc(124px + env(safe-area-inset-bottom)); overflow: hidden; isolation: isolate; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
               transform: scale(calc(1.06 + var(--hp, 0) * .12)); transform-origin: 50% 40%; background: var(--navy-2) center/cover; }
 .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -111,7 +111,7 @@ h2.bw { display: block; transform-origin: left bottom; }
 @keyframes rise-skew { from { opacity: 0; transform: skewX(-10deg) translateY(18px); } to { opacity: 1; transform: skewX(-10deg); } }
 
 /* ---------------------------------------------------------------- the ticker */
-.ticker { position: relative; z-index: 2; margin: -26px 0 0; padding: 26px 0 30px; overflow: hidden; }
+.ticker { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(4px + env(safe-area-inset-bottom)); margin: 0; padding: 16px 0 14px; overflow: hidden; pointer-events: none; }
 .tick { transform: rotate(-3deg); margin: 0 -40px; white-space: nowrap; overflow: hidden; box-shadow: 0 10px 0 rgba(9, 16, 36, .5); }
 .tick-a { background: var(--yellow); color: var(--navy); }
 .tick-b { background: var(--coral); color: #fff; transform: rotate(-3deg) translateY(-4px); }
@@ -126,15 +126,14 @@ h2.bw { display: block; transform-origin: left bottom; }
 .mapstory { position: relative; background: var(--navy); }
 .map-stage { position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1100px; overflow: hidden; }
 .map-img, .map-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-img img { object-fit: cover; transform: scale(calc(1.06 - var(--mp, 0) * .06)); transform-origin: 50% 55%; }
+.map-img img { object-fit: cover; }
 .map-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(9, 16, 36, .92) 0%, rgba(9, 16, 36, .25) 26%, rgba(9, 16, 36, 0) 40%, rgba(9, 16, 36, 0) 62%, rgba(9, 16, 36, .7) 82%, rgba(9, 16, 36, .94) 100%); }
-.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; transform: scale(calc(1.06 - var(--mp, 0) * .06)); transform-origin: 50% 55%; overflow: visible; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; will-change: transform; }   /* touches pass through: a swipe on the map scrolls the page; its own layer */
 .rl-shadow, .rl-ink, .rl-core { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rl-shadow { stroke: var(--coral); stroke-width: 26; transform: translate(6px, 9px); }
 .rl-ink { stroke: var(--navy); stroke-width: 30; }
-.rl-core { stroke: var(--yellow); stroke-width: 16; filter: drop-shadow(0 0 10px rgba(255, 225, 110, .65)); }
-.kart-glow { fill: rgba(255, 225, 110, .3); filter: blur(10px); }
+.rl-core { stroke: var(--yellow); stroke-width: 16; }
 .pin { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.2) translateY(20px); transition: opacity .25s, transform .5s var(--spring); }
 .pin.on { opacity: 1; transform: none; }
 .pin rect { stroke: var(--navy); stroke-width: 5; }
@@ -142,7 +141,7 @@ h2.bw { display: block; transform-origin: left bottom; }
 .pin .stem { stroke: var(--navy); stroke-width: 5; }
 .pin .dot { stroke: var(--navy); stroke-width: 5; }
 .kart-sprite { position: absolute; z-index: 2; left: 0; top: 0; width: 92px; height: 92px; margin: -64px 0 0 -46px; pointer-events: none;
-               background: 0 0 / 1000% 600% no-repeat; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); will-change: transform; }
+               background-repeat: no-repeat; background-size: 1000% 600%, 100% 100%; will-change: transform; }   /* (its shadow is in the sheet: no live filter on a moving layer) */
 .map-head { position: absolute; z-index: 3; left: var(--gut); right: var(--gut); top: calc(84px + env(safe-area-inset-top)); }
 .map-head .bw-lg { font-size: clamp(40px, 11vw, 80px); }
 .lap-meter { position: absolute; z-index: 3; left: var(--gut); bottom: calc(232px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto; gap: 2px 8px;
@@ -151,7 +150,7 @@ h2.bw { display: block; transform-origin: left bottom; }
 .lap-meter span { font-size: 12px; letter-spacing: .14em; color: var(--aqua); }
 .lap-meter b { font-weight: 400; font-size: 22px; color: var(--yellow); min-width: 3.2ch; text-align: right; }
 .lap-meter i { grid-column: 1 / -1; height: 5px; border-radius: 4px; background: rgba(247, 246, 240, .15); overflow: hidden; }
-.lap-meter em { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--coral), var(--yellow)); transform-origin: left; transform: scaleX(var(--mp, 0)); }
+.lap-meter em { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--coral), var(--yellow)); transform-origin: left; transform: scaleX(0); }
 .map-caps { position: absolute; z-index: 3; left: var(--gut); right: var(--gut); bottom: calc(92px + env(safe-area-inset-bottom)); min-height: 120px; }
 .map-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 16px 18px; border-radius: 18px; background: rgba(9, 16, 36, .78);
            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 2px rgba(247, 246, 240, .1), 0 18px 40px rgba(0, 0, 0, .35);
@@ -162,7 +161,7 @@ h2.bw { display: block; transform-origin: left bottom; }
 
 /* ---------------------------------------------------------------- the locals */
 .locals { padding: 96px 0 72px; background: radial-gradient(120% 70% at 100% 0%, rgba(255, 90, 60, .22), transparent 60%), var(--navy); }
-.cards { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px var(--gut) 26px; scrollbar-width: none;
+.cards { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 8px var(--gut) 26px; scrollbar-width: none;
          -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .cards::-webkit-scrollbar { display: none; }
 .local { position: relative; flex: 0 0 min(80vw, 380px); aspect-ratio: 3 / 4; scroll-snap-align: center; border-radius: 26px; overflow: hidden; isolation: isolate;
@@ -278,7 +277,7 @@ h2.bw { display: block; transform-origin: left bottom; }
 
 /* ---------------------------------------------------------------- watch */
 .watch { padding: 90px 0 70px; background: linear-gradient(180deg, var(--navy), var(--navy-2)); }
-.reels { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px var(--gut) 24px; scrollbar-width: none; }
+.reels { display: flex; gap: 18px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 10px var(--gut) 24px; scrollbar-width: none; }
 .reels::-webkit-scrollbar { display: none; }
 .reel { flex: 0 0 min(70vw, 300px); margin: 0; scroll-snap-align: center; }
 .reel-phone { position: relative; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; background: #05070f;
@@ -357,7 +356,7 @@ h2.bw[data-rise].in { transform: skewX(-10deg); }
   .nav-links a { text-decoration: none; padding: 9px 12px; border-radius: 12px; font: 16px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; opacity: .85; }
   .nav-links a:hover { opacity: 1; background: rgba(247, 246, 240, .08); color: var(--yellow); }
   .nav .btn-sm { opacity: 1; transform: none; pointer-events: auto; }
-  .hero { justify-content: center; padding-bottom: 80px; }
+  .hero { justify-content: center; padding-bottom: 150px; }
   .hero-in { margin-left: max(0px, calc((100vw - 1180px) / 2)); }
   .hero-shade { background: linear-gradient(90deg, rgba(9, 16, 36, .92) 0%, rgba(9, 16, 36, .55) 42%, rgba(9, 16, 36, 0) 70%),
                             linear-gradient(180deg, rgba(9, 16, 36, .5) 0%, transparent 25%, transparent 75%, var(--navy) 100%); }
@@ -380,6 +379,74 @@ h2.bw[data-rise].in { transform: skewX(-10deg); }
   .foot { padding-bottom: 46px; }
   .foot-in { grid-template-columns: auto 1fr auto; align-items: center; }
   .fine { grid-column: 1 / -1; }
+}
+
+/* ---------------------------------------------------------------- phones and small tablets: one section per screen, one
+   swipe per section. Every section is exactly the screen's height and snaps into place; scroll-snap-stop keeps a fast
+   flick from skipping a section. Each one is sized to fit (very short phones drop a few secondary lines). */
+@media (max-width: 899px) {
+  html { scroll-snap-type: y mandatory; }
+  .page { position: relative; height: 100vh; height: 100svh; height: 100dvh; min-height: 0; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always;
+          display: flex; flex-direction: column; justify-content: center;
+          padding-top: calc(70px + env(safe-area-inset-top)); padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .foot { scroll-snap-align: end; padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .page .wrap { flex: 0 0 auto; }
+  .page h2.bw-lg { font-size: clamp(36px, 10.5vw, 60px); margin-bottom: 10px; }
+  .page .eyebrow { margin-bottom: 8px; }
+  .page .lede { font-size: 16px; margin-bottom: 14px; }
+  .tick-run { font-size: 21px; padding: 10px 0 9px; }
+  .tick-b .tick-run { font-size: 16px; padding: 7px 0 6px; }
+  /* the hero and the map fill their page edge to edge */
+  .hero.page { justify-content: flex-end; padding: calc(96px + env(safe-area-inset-top)) var(--gut) calc(112px + env(safe-area-inset-bottom)); }
+  .mapstory.page { padding: 0; display: block; }
+  .mapstory .map-stage { height: 100%; min-height: 0; max-height: none; }
+  /* the locals: the card takes what the heading leaves */
+  .locals.page .cards { flex: 0 0 auto; padding-top: 4px; padding-bottom: 14px; }
+  .locals.page .local { flex: 0 0 auto; height: min(54dvh, 112vw); width: auto; aspect-ratio: 3 / 4; }
+  /* the garage */
+  .garage-in { gap: 0; }
+  .drivers { flex-wrap: nowrap; gap: 8px; }
+  .drivers button { font-size: 16px; padding: 10px 12px 9px; }
+  .turntable { padding-top: 0; }
+  .spinner { width: min(84vw, 44dvh); }
+  .tt-floor { width: min(90vw, 50dvh); }
+  /* race your mates */
+  .mates-in { gap: 16px; }
+  .steps { gap: 8px; margin-top: 4px; }
+  .steps li { font-size: 14px; line-height: 1.4; gap: 10px; }
+  .steps b { flex-basis: 34px; height: 34px; font-size: 19px; border-radius: 11px; }
+  .steps span { padding-top: 6px; }
+  .phone { width: min(80vw, 300px); border-radius: 32px; padding: 9px; }
+  .chat-head { padding: 9px 12px; border-radius: 24px 24px 0 0; }
+  .chat-body { min-height: 0; padding: 12px 10px 14px; gap: 6px; border-radius: 0 0 24px 24px; }
+  .msg { font-size: 13.5px; padding: 7px 11px; }
+  .linkcard img { aspect-ratio: 3.4 / 1; }
+  .chat-body .msg:nth-child(5) { display: none; }   /* four messages tell it on a phone */
+  /* the tracks: side by side, swiped */
+  .track-cards { display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 4px var(--gut) 6px; scrollbar-width: none; max-width: none; }
+  .track-cards::-webkit-scrollbar { display: none; }
+  .track { flex: 0 0 84vw; min-height: 0; height: min(60dvh, 150vw); scroll-snap-align: center; }
+  .track h3.bw { font-size: 40px; margin: 8px 0 6px; }
+  .track p { font-size: 15px; }
+  /* features: two columns, tight */
+  .feat-grid { gap: 10px; }
+  .feat { padding: 54px 12px 12px; }
+  .feat-ico { width: 36px; height: 36px; font-size: 19px; left: 12px; top: 12px; border-radius: 11px; }
+  .feat h3 { font-size: 17px; }
+  .feat p { font-size: 13px; line-height: 1.4; }
+  /* the videos: the phones sized to the screen */
+  .reels { padding-top: 6px; padding-bottom: 6px; }
+  .reel { flex: 0 0 min(64vw, calc((100dvh - 330px) * 9 / 16)); }
+  .reel figcaption { margin-top: 12px; font-size: 17px; }
+  /* get it */
+  .get.page { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+  .get-icon { width: 104px; height: 104px; margin-bottom: 14px; }
+  .socials { margin-top: 22px; }
+}
+@media (max-width: 899px) and (max-height: 740px) {
+  .page .lede, .steps, .feat p, .linkcard img { display: none; }
+  .feat { padding: 52px 12px 12px; }
+  .hero-sub { font-size: 16px; margin-bottom: 16px; }
 }
 
 /* ---------------------------------------------------------------- calm: everything settles, nothing loops */

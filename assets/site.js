@@ -59,9 +59,10 @@
 
   // ---------------------------------------------------------------- 3. the map
   var ms = $("#track"), svg = $("#mapSvg"), stage = $(".map-stage"), sprite = $("#kartSprite");
-  if (sprite) sprite.style.backgroundImage = "url(/assets/img/spin/" + ["sunny", "gala", "kooka", "lori"][Math.floor(Math.random() * 4)] + "-96.webp)";   // a different racer each visit
+  // a different racer each visit, over a soft glow (the second layer: full size, so the sheet's position leaves it put)
+  if (sprite) sprite.style.backgroundImage = "url(/assets/img/spin/" + ["sunny", "gala", "kooka", "lori"][Math.floor(Math.random() * 4)] + "-96.webp), radial-gradient(closest-side, rgba(255, 225, 110, .45), rgba(255, 225, 110, 0))";
   var M = null, len = 0, cum = [], pinEls = [], caps = $$(".map-cap"), capAt = [];
-  var core = $("#rlCore"), ink = $("#rlInk"), shadow = $("#rlShadow"), kart = $("#mapKart");
+  var core = $("#rlCore"), ink = $("#rlInk"), shadow = $("#rlShadow");
   var PINS = { trinity_row: [0, -1], slacky_creek: [0, -1], sandon_point: [0, 1], princes_hwy: [0, -1], bulli_beach: [40, 1] };
   var FILL = { yellow: "#FFD21D", teal: "#1FA3A8", lori: "#2E4FD6", gala: "#F2709C", coral: "#FF5A3C" };
   function pointAtS(s) {                                     // the line's point nearest race distance s (m)
@@ -123,9 +124,13 @@
   // kart and pops the places as it passes them, then the kart keeps lapping the finished line. After every lap the
   // closing caption ("Now race it.") holds for a moment. Motion turned off: the whole line, still.
   var LAP = 11000, HOLD = 2600, lapT = 0, lapN = 1, holdT = 0, lapRunning = false, mapVisible = false, lastTs = 0;
-  var lapLabel = $(".lap-meter span"), lapPct = $("#lapPct");
+  var lapLabel = $(".lap-meter span"), lapPct = $("#lapPct"), lapBar = $("#lapBar");
+  // a finger on the screen or the page moving: the lap holds still (time doesn't pass), so a swipe never waits on it
+  var quietUntil = 0, hush = function () { quietUntil = performance.now() + 350; };
+  ["touchstart", "touchmove", "scroll"].forEach(function (ev) { window.addEventListener(ev, hush, { passive: true }); });
   function lapTick(ts) {
     if (!lapRunning) return;
+    if (ts < quietUntil) { lastTs = ts; requestAnimationFrame(lapTick); return; }
     var dt = lastTs ? Math.min(64, ts - lastTs) : 16; lastTs = ts;
     if (holdT > 0) holdT -= dt;
     else {
@@ -148,32 +153,50 @@
   if (mio && ms) mio.observe(ms);
   document.addEventListener("visibilitychange", function () { setRunning(mapVisible && !document.hidden); });
 
-  var lastKart = null;
+  // Each frame only moves the little kart: its point comes from the line's own table (no SVG path walking), where the
+  // picture lands in the stage is measured once per screen size (no layout read per frame), and the line's layer repaints
+  // only while the first lap is drawing it. (The earlier version forced a layout and repainted the map every frame, which
+  // made swipes that started on the map stick.)
+  var lastKart = null, lastDraw = -1, geo = null;
+  function measure() {                                       // preserveAspectRatio slice = object-fit: cover
+    if (!M || !svg) return;
+    var sr = stage.getBoundingClientRect(), vr = svg.getBoundingClientRect();
+    var sc = Math.max(vr.width / M.w, vr.height / M.h);
+    geo = { sc: sc, ox: vr.left - sr.left + (vr.width - M.w * sc) / 2, oy: vr.top - sr.top + (vr.height - M.h * sc) / 2 };
+  }
+  function along(L) {                                        // the point at length L round the line (picture pixels)
+    var n = cum.length, total = cum[n - 1], lo = 0, hi = n - 1;
+    L = ((L % total) + total) % total;
+    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (cum[mid] <= L) lo = mid; else hi = mid; }
+    var a = M.line[lo], b = M.line[hi], u = (L - cum[lo]) / Math.max(1e-6, cum[hi] - cum[lo]);
+    return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u };
+  }
   function drawMap(draw, kf, closing) {
     if (!M) return;
-    [core, ink, shadow].forEach(function (el) { el.style.strokeDashoffset = len * (1 - draw); });
-    ms.style.setProperty("--mp", draw.toFixed(4));
-    if (lapPct) lapPct.textContent = closing ? "100%" : Math.round(kf * 100) + "%";
-    if (lapLabel) lapLabel.textContent = "Lap " + (closing ? Math.max(1, lapN - 1) : lapN);
-    pinEls.forEach(function (p) { p.el.classList.toggle("on", draw >= p.at - 0.002); });
+    if (draw >= 1 ? lastDraw < 1 : Math.abs(draw - lastDraw) > 0.004) {   // the growing line: every ~3rd frame (the kart covers its tip)
+      lastDraw = draw;
+      var off = len * (1 - draw);
+      core.style.strokeDashoffset = off; ink.style.strokeDashoffset = off; shadow.style.strokeDashoffset = off;
+    }
+    var pctTxt = closing ? "100%" : Math.round(kf * 100) + "%", lapTxt = "Lap " + (closing ? Math.max(1, lapN - 1) : lapN);
+    if (lapPct && lapPct.textContent !== pctTxt) lapPct.textContent = pctTxt;
+    if (lapLabel && lapLabel.textContent !== lapTxt) lapLabel.textContent = lapTxt;
+    if (lapBar) lapBar.style.transform = "scaleX(" + (closing ? 1 : kf).toFixed(3) + ")";
+    pinEls.forEach(function (p) { var on = draw >= p.at - 0.002; if (p.on !== on) { p.on = on; p.el.classList.toggle("on", on); } });
     var ci = 0;
     if (closing) ci = caps.length - 1;
     else capAt.forEach(function (a, i) { if (i < caps.length - 1 && kf >= a) ci = i; });
     caps.forEach(function (c, i) { if (c.classList.contains("is-on") !== (i === ci)) c.classList.toggle("is-on", i === ci); });
     // the kart on the line (on its head while the first lap draws it)
-    var at = Math.min(len - 0.5, Math.max(0.5, len * (closing ? 0 : kf)));
-    var pt = core.getPointAtLength(at), ahead = core.getPointAtLength(Math.min(len, at + 6)), behind = core.getPointAtLength(Math.max(0, at - 6));
-    kart.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
-    var m = core.getScreenCTM(), sr = stage.getBoundingClientRect();
-    if (m && sprite) {
-      var sx = m.a * pt.x + m.c * pt.y + m.e - sr.left, sy = m.b * pt.x + m.d * pt.y + m.f - sr.top;
-      var key = Math.round(sx) + "," + Math.round(sy);
-      if (key !== lastKart) {
-        lastKart = key;
-        sprite.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px)";
-        spinPos(sprite, headingFrame(ahead.x - behind.x, ahead.y - behind.y));
-      }
-    }
+    if (!sprite) return;
+    if (!geo) measure();
+    var total = cum[cum.length - 1], L = total * (closing ? 0 : kf);
+    var pt = along(L), ah = along(L + 14), bh = along(L - 14);
+    var sx = geo.ox + pt.x * geo.sc, sy = geo.oy + pt.y * geo.sc, key = Math.round(sx * 2) + "," + Math.round(sy * 2);
+    if (key === lastKart) return;
+    lastKart = key;
+    sprite.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px)";
+    spinPos(sprite, headingFrame(ah.x - bh.x, ah.y - bh.y));
   }
 
   // ---------------------------------------------------------------- one scroll loop for everything that follows the scroll
@@ -191,7 +214,7 @@
   }
   function onScroll() { if (!pending) { pending = true; requestAnimationFrame(tick); } }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { lastKart = null; onScroll(); if (M && !lapRunning) drawMap(reduce ? 1 : (lapN > 1 ? 1 : lapT / LAP), lapT / LAP, !!reduce || holdT > 0); });
+  window.addEventListener("resize", function () { lastKart = null; geo = null; onScroll(); if (M && !lapRunning) drawMap(reduce ? 1 : (lapN > 1 ? 1 : lapT / LAP), lapT / LAP, !!reduce || holdT > 0); });
   tick();
 
   // ---------------------------------------------------------------- 4a. the locals

@@ -122,14 +122,14 @@ h2.bw { display: block; transform-origin: left bottom; }
 .tick-run i { font-style: normal; font-size: .7em; opacity: .8; }
 @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-/* ---------------------------------------------------------------- the map story (sticky; the lap draws as you scroll) */
-.mapstory { position: relative; height: 560vh; background: var(--navy); }
-.map-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* ---------------------------------------------------------------- the map (one screen; the kart drives its own laps, site.js) */
+.mapstory { position: relative; background: var(--navy); }
+.map-stage { position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1100px; overflow: hidden; }
 .map-img, .map-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-img img { object-fit: cover; transform: scale(calc(1.18 - var(--mp, 0) * .18)); transform-origin: 50% 55%; }
+.map-img img { object-fit: cover; transform: scale(calc(1.06 - var(--mp, 0) * .06)); transform-origin: 50% 55%; }
 .map-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(9, 16, 36, .92) 0%, rgba(9, 16, 36, .25) 26%, rgba(9, 16, 36, 0) 40%, rgba(9, 16, 36, 0) 62%, rgba(9, 16, 36, .7) 82%, rgba(9, 16, 36, .94) 100%); }
-.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; transform: scale(calc(1.18 - var(--mp, 0) * .18)); transform-origin: 50% 55%; overflow: visible; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; transform: scale(calc(1.06 - var(--mp, 0) * .06)); transform-origin: 50% 55%; overflow: visible; }
 .rl-shadow, .rl-ink, .rl-core { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rl-shadow { stroke: var(--coral); stroke-width: 26; transform: translate(6px, 9px); }
 .rl-ink { stroke: var(--navy); stroke-width: 30; }

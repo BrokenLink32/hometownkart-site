@@ -4,8 +4,8 @@ The website of Hometown Kart, served by GitHub Pages at https://hometownkart.bit
 GoDaddy points the subdomain at `brokenlink32.github.io`).
 
 - `index.html` – the home page (redesigned 2026-12-18, mobile first): a silent race loop behind BULLI / IS NOW A / KART
-  TRACK; the Bulli lap drawing itself over the 3D map as you scroll, with a kart riding the line and the places popping
-  up; Bulli's locals (swipe cards with threat ratings); the drag-to-spin garage for the four drivers; a chat that shows
+  TRACK; a kart driving laps of Bulli on its own over the 3D map (its first lap draws the line and pops the places;
+  it runs only while the map is on screen); Bulli's locals (swipe cards with threat ratings); the drag-to-spin garage for the four drivers; a chat that shows
   how one link gets your mates into the race; the two tracks; the features; the three shorts; the store badges; a store
   button docked at the bottom of a phone's screen. `assets/site.css` and `assets/site.js` (no libraries).
   - The store buttons (`assets/stores.js`, unchanged): the App Store on an iPhone or iPad, Google Play on Android (with

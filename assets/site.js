@@ -2,7 +2,8 @@
 //  1. the store buttons: an iPhone or iPad gets the App Store, Android gets Google Play, a computer gets both. Google Play's
 //     install referrer carries the visit's utm tags (the game shared from an iPhone links here with them), as before.
 //  2. the hero: a silent race loop (the tall one on a phone held upright), easing back as the page scrolls
-//  3. the map: the lap of Bulli draws itself as you scroll, with Sunny's kart riding the line and the places popping up
+//  3. the map: a kart drives laps of Bulli on its own while the map is on screen, drawing the line and popping the places
+//     on its first lap
 //  4. the locals' cards, the drag-to-spin garage, the chat, the track loops and the videos
 (function () {
   "use strict";
@@ -99,11 +100,12 @@
     capAt = caps.map(function (c) {
       var a = c.getAttribute("data-at");
       if (a === "0") return 0;
-      if (a === "end") return 0.995;
+      if (a === "end") return 2;
       var pe = pinEls.filter(function (x) { return x.id === a; })[0];
       return pe ? pe.at : 1;
     });
-    tick();
+    drawMap(reduce ? 1 : 0, 0, !!reduce);
+    setRunning(mapVisible && !document.hidden);
   }
   if (ms && svg) fetch("/assets/map.json").then(function (r) { return r.json(); }).then(buildMap).catch(function () { ms.classList.add("no-map"); });
 
@@ -117,19 +119,49 @@
     var yaw = Math.atan2(dx, -dy) * 180 / Math.PI;           // 0 = driving away up the screen, 90 = to the right
     return (((yaw - 180) % 360) + 360) % 360 / 6;
   }
+  // the lap drives itself while the map is on screen (and stops when it isn't): the first lap draws the line behind the
+  // kart and pops the places as it passes them, then the kart keeps lapping the finished line. After every lap the
+  // closing caption ("Now race it.") holds for a moment. Motion turned off: the whole line, still.
+  var LAP = 11000, HOLD = 2600, lapT = 0, lapN = 1, holdT = 0, lapRunning = false, mapVisible = false, lastTs = 0;
+  var lapLabel = $(".lap-meter span"), lapPct = $("#lapPct");
+  function lapTick(ts) {
+    if (!lapRunning) return;
+    var dt = lastTs ? Math.min(64, ts - lastTs) : 16; lastTs = ts;
+    if (holdT > 0) holdT -= dt;
+    else {
+      lapT += dt;
+      if (lapT >= LAP) { lapT -= LAP; lapN++; holdT = HOLD; }
+    }
+    var f = holdT > 0 ? 0 : lapT / LAP;
+    var first = lapN === 1;
+    // the first lap pulls away from the line, then holds speed; later laps run flat out
+    var k = first ? (f < 0.06 ? f * f / 0.12 : f - 0.03) / 0.97 : f;
+    drawMap(first ? k : 1, k, holdT > 0);
+    requestAnimationFrame(lapTick);
+  }
+  function setRunning(on) {
+    if (reduce || !M) { if (M) drawMap(1, 0, true); return; }
+    if (on && !lapRunning) { lapRunning = true; lastTs = 0; requestAnimationFrame(lapTick); }
+    if (!on) lapRunning = false;
+  }
+  var mio = io(function (es) { mapVisible = es[0].isIntersecting; setRunning(mapVisible && !document.hidden); }, { threshold: 0.2 });
+  if (mio && ms) mio.observe(ms);
+  document.addEventListener("visibilitychange", function () { setRunning(mapVisible && !document.hidden); });
+
   var lastKart = null;
-  function drawMap(mp) {
+  function drawMap(draw, kf, closing) {
     if (!M) return;
-    var lp = clamp((mp - 0.03) / 0.85);                      // the lap: drawn by 88% of the section, then held
-    [core, ink, shadow].forEach(function (el) { el.style.strokeDashoffset = len * (1 - lp); });
-    ms.style.setProperty("--mp", lp.toFixed(4));
-    $("#lapPct").textContent = Math.round(lp * 100) + "%";
-    pinEls.forEach(function (p) { p.el.classList.toggle("on", lp >= p.at - 0.002); });
+    [core, ink, shadow].forEach(function (el) { el.style.strokeDashoffset = len * (1 - draw); });
+    ms.style.setProperty("--mp", draw.toFixed(4));
+    if (lapPct) lapPct.textContent = closing ? "100%" : Math.round(kf * 100) + "%";
+    if (lapLabel) lapLabel.textContent = "Lap " + (closing ? Math.max(1, lapN - 1) : lapN);
+    pinEls.forEach(function (p) { p.el.classList.toggle("on", draw >= p.at - 0.002); });
     var ci = 0;
-    capAt.forEach(function (a, i) { if (lp >= a) ci = i; });
-    caps.forEach(function (c, i) { c.classList.toggle("is-on", i === ci); });
-    // the kart on the line's head
-    var at = Math.min(len - 0.5, Math.max(0.5, len * lp));
+    if (closing) ci = caps.length - 1;
+    else capAt.forEach(function (a, i) { if (i < caps.length - 1 && kf >= a) ci = i; });
+    caps.forEach(function (c, i) { if (c.classList.contains("is-on") !== (i === ci)) c.classList.toggle("is-on", i === ci); });
+    // the kart on the line (on its head while the first lap draws it)
+    var at = Math.min(len - 0.5, Math.max(0.5, len * (closing ? 0 : kf)));
     var pt = core.getPointAtLength(at), ahead = core.getPointAtLength(Math.min(len, at + 6)), behind = core.getPointAtLength(Math.max(0, at - 6));
     kart.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
     var m = core.getScreenCTM(), sr = stage.getBoundingClientRect();
@@ -156,14 +188,10 @@
       if (dock) dock.classList.toggle("show", y > hh * 0.7 && !getSeen);
       if (hv && hv.src) { if (hp >= 1 && !hv.paused) hv.pause(); else if (hp < 1 && hv.paused && hv.readyState > 1 && !reduce) hv.play().catch(function () {}); }
     }
-    if (ms) {
-      var r = ms.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) drawMap(reduce ? 1 : clamp(-r.top / (r.height - vh)));
-    }
   }
   function onScroll() { if (!pending) { pending = true; requestAnimationFrame(tick); } }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { lastKart = null; onScroll(); });
+  window.addEventListener("resize", function () { lastKart = null; onScroll(); if (M && !lapRunning) drawMap(reduce ? 1 : (lapN > 1 ? 1 : lapT / LAP), lapT / LAP, !!reduce || holdT > 0); });
   tick();
 
   // ---------------------------------------------------------------- 4a. the locals
